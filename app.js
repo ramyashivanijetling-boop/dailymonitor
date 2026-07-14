@@ -3,7 +3,7 @@
 // Habits list
 const HABITS = [
     { id: 'habit_1', name: 'Wake up at 6 am', icon: '🌅' },
-    { id: 'habit_2', name: 'Drink hot water', icon: '🍵' },
+    { id: 'habit_2', name: 'Drink 5 litres of water', icon: '💧' },
     { id: 'habit_3', name: 'Exercise', icon: '💪' },
     { id: 'habit_4', name: '7 hours of continuous work', icon: '💻' },
     { id: 'habit_5', name: 'Complete all 3 meals', icon: '🍽️' },
