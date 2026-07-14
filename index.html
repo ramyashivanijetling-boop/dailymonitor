@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30-Day Daily Monitoring Tracker</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+    <div class="glow-blob blob-3"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo-area">
+                    <span class="logo-icon">⚡</span>
+                    <h1>30-Day Daily Tracker</h1>
+                </div>
+                <p class="subtitle">RV & RS Daily Habits Monitoring</p>
+            </div>
+            
+            <div class="header-controls">
+                <div class="day-badge-container">
+                    <span class="day-badge" id="current-day-badge">Day 1 / 30</span>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="cycle-progress-bar" style="width: 3.33%"></div>
+                    </div>
+                </div>
+
+                <div class="control-actions">
+                    <div class="toggle-container">
+                        <label class="switch">
+                            <input type="checkbox" id="admin-mode-toggle">
+                            <span class="slider round"></span>
+                        </label>
+                        <span class="toggle-label">Admin Edit</span>
+                    </div>
+
+                    <button class="btn btn-secondary" id="reset-cycle-btn">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        Reset Cycle
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Overview Banner -->
+        <section class="overview-stats">
+            <div class="stat-card total-progress-rv">
+                <div class="stat-info">
+                    <h3>RV Total Progress</h3>
+                    <div class="stat-number" id="rv-overall-progress">0%</div>
+                </div>
+                <div class="stat-ring-container">
+                    <svg class="progress-ring" width="60" height="60">
+                        <circle class="progress-ring-circle-bg" stroke="rgba(255,255,255,0.05)" stroke-width="6" fill="transparent" r="24" cx="30" cy="30"/>
+                        <circle class="progress-ring-circle" id="rv-progress-ring" stroke="var(--emerald-500)" stroke-width="6" stroke-dasharray="150.79" stroke-dashoffset="150.79" fill="transparent" r="24" cx="30" cy="30"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="stat-card total-progress-rs">
+                <div class="stat-info">
+                    <h3>RS Total Progress</h3>
+                    <div class="stat-number" id="rs-overall-progress">0%</div>
+                </div>
+                <div class="stat-ring-container">
+                    <svg class="progress-ring" width="60" height="60">
+                        <circle class="progress-ring-circle-bg" stroke="rgba(255,255,255,0.05)" stroke-width="6" fill="transparent" r="24" cx="30" cy="30"/>
+                        <circle class="progress-ring-circle" id="rs-progress-ring" stroke="var(--indigo-500)" stroke-width="6" stroke-dasharray="150.79" stroke-dashoffset="150.79" fill="transparent" r="24" cx="30" cy="30"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="stat-card time-left">
+                <div class="stat-info">
+                    <h3>Today's Date</h3>
+                    <div class="stat-number text-highlight" id="today-date-text">July 14, 2026</div>
+                </div>
+                <div class="stat-subinfo" id="time-remaining-lock">Time to next day: --:--:--</div>
+            </div>
+        </section>
+
+        <!-- Main Dashboards Grid -->
+        <main class="dashboards-grid">
+            <!-- RV Dashboard Panel -->
+            <section class="user-panel rv-panel" id="panel-rv">
+                <div class="panel-header">
+                    <div class="user-avatar rv-avatar">RV</div>
+                    <div class="user-meta">
+                        <h2>RV's Tracker</h2>
+                        <span class="user-badge emerald-badge">Emerald Level</span>
+                    </div>
+                    <div class="today-score" id="rv-today-score">0 / 8 Complete</div>
+                </div>
+
+                <!-- Today's Tasks -->
+                <div class="section-title-container">
+                    <span class="dot-indicator bg-emerald"></span>
+                    <h3>Today's Habits</h3>
+                </div>
+                
+                <div class="habits-list" id="rv-habits-container">
+                    <!-- Dynamic load of 8 tasks -->
+                </div>
+
+                <!-- 30-Day Grid -->
+                <div class="section-title-container mt-2">
+                    <span class="dot-indicator bg-emerald"></span>
+                    <h3>30-Day Progress Timeline</h3>
+                </div>
+                <div class="timeline-container">
+                    <div class="timeline-grid" id="rv-timeline-grid">
+                        <!-- 30 Day blocks -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- RS Dashboard Panel -->
+            <section class="user-panel rs-panel" id="panel-rs">
+                <div class="panel-header">
+                    <div class="user-avatar rs-avatar">RS</div>
+                    <div class="user-meta">
+                        <h2>RS's Tracker</h2>
+                        <span class="user-badge indigo-badge">Indigo Level</span>
+                    </div>
+                    <div class="today-score" id="rs-today-score">0 / 8 Complete</div>
+                </div>
+
+                <!-- Today's Tasks -->
+                <div class="section-title-container">
+                    <span class="dot-indicator bg-indigo"></span>
+                    <h3>Today's Habits</h3>
+                </div>
+                
+                <div class="habits-list" id="rs-habits-container">
+                    <!-- Dynamic load of 8 tasks -->
+                </div>
+
+                <!-- 30-Day Grid -->
+                <div class="section-title-container mt-2">
+                    <span class="dot-indicator bg-indigo"></span>
+                    <h3>30-Day Progress Timeline</h3>
+                </div>
+                <div class="timeline-container">
+                    <div class="timeline-grid" id="rs-timeline-grid">
+                        <!-- 30 Day blocks -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Reset Confirmation Modal -->
+    <div class="modal-backdrop" id="reset-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Reset Tracker?</h3>
+                <button class="close-modal-btn" id="close-reset-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to reset the 30-day tracker? This will wipe out all data for both RV and RS and start a new 30-day cycle starting today.</p>
+                <div class="warning-box">
+                    <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span>This action is permanent and cannot be undone.</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-neutral" id="cancel-reset-btn">Cancel</button>
+                <button class="btn btn-danger" id="confirm-reset-btn">Yes, Reset All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Details Modal -->
+    <div class="modal-backdrop" id="history-modal">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <div>
+                    <h3 id="history-title">Day X Details</h3>
+                    <p class="subtitle" id="history-subtitle">For RV - Date: --</p>
+                </div>
+                <button class="close-modal-btn" id="close-history-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="status-summary-bar" id="history-status-summary">
+                    <!-- Overall status indicator -->
+                </div>
+                <div class="admin-override-badge" id="history-admin-badge" style="display: none;">
+                    🛠️ Admin Mode Active: You can edit past records.
+                </div>
+                <div class="locked-badge" id="history-locked-badge">
+                    🔒 Day Completed: Past data is locked from normal editing.
+                </div>
+                
+                <div class="history-tasks-grid" id="history-tasks-container">
+                    <!-- History habits list -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="close-history-btn">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
